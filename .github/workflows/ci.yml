@@ -16,7 +16,5 @@ jobs:
           node-version: '20'
       - name: Install scraper deps (skip Playwright)
         run: cd scraper && npm install --ignore-scripts
-      - name: Run smoke tests
-        run: node --test scraper/test/smoke.test.mjs
-      - name: Run CLI integration tests
-        run: node --test test/cli.test.mjs
+      - name: Run full offline test suite
+        run: npm test
