@@ -1,0 +1,8 @@
+[
+  {"id":"brand","brief":"Launch a tea brand.","constraints":["Use supplied logo exactly.","No gradients."]},
+  {"id":"editorial","brief":"Create an editorial publication.","constraints":["Preserve article order."]},
+  {"id":"dashboard","brief":"Design a product dashboard.","constraints":["Show data timestamps."]},
+  {"id":"form","brief":"Create a responsive application form.","constraints":["Keep all required fields."]},
+  {"id":"design-system","brief":"Edit the existing design system.","constraints":["Do not rename tokens."]},
+  {"id":"motion","brief":"Design a motion-focused interaction.","constraints":["Respect reduced motion."]}
+]

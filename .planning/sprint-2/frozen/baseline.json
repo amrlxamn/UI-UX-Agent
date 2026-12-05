@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "createdAt": "2026-12-02T00:00:00.000Z",
+  "sourceFingerprints": [
+    "file://fixture/awwwards-1.html"
+  ],
+  "palette": [
+    "#000000",
+    "#0a0a0a",
+    "#f4f1ea",
+    "#ff5b3a",
+    "#ffffff"
+  ],
+  "fonts": [
+    "Söhne",
+    "Inter",
+    "Tiempos Headline"
+  ],
+  "motion": {
+    "durations": [
+      150,
+      250,
+      700
+    ],
+    "easings": [
+      "cubic-bezier(0.2,",
+      "ease-out",
+      "linear"
+    ]
+  },
+  "components": [
+    "article",
+    "footer",
+    "header",
+    "hero",
+    "main",
+    "marquee",
+    "video"
+  ]
+}

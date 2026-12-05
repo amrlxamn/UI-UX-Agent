@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "status": "prepared-for-full-benchmark",
+  "derivedFrom": "frozen/settings.json version 2; historical pilot settings remain unchanged",
+  "provider": "ChatGPT via authenticated Codex CLI",
+  "cliVersion": "codex-cli 0.165.0 (pilot version; verify host version)",
+  "model": "gpt-6.1-terra",
+  "modelVersion": "requested alias; server-resolved snapshot not exposed by CLI",
+  "temperature": "unsupported by Codex CLI; server default",
+  "reasoningEffort": "CLI default; not explicitly controlled",
+  "targetStack": "react-vite",
+  "references": [],
+  "trialsPerArmPerBrief": 1,
+  "seed": "unsupported by Codex CLI",
+  "outputBudget": "unsupported by Codex CLI",
+  "timeoutMs": 180000,
+  "arms": ["rules", "baseline", "contextual", "impeccable", "emil"],
+  "orderNote": "Fisher-Yates randomized once across all 30 cases and recorded before calls; no selective retries.",
+  "sandbox": "read-only, ephemeral, ignore user config, /private/tmp working directory",
+  "baselineSource": "scraper/fixtures/awwwards-1.html",
+  "baselineNote": "Offline fixture only; not a representation of a public reference."
+}

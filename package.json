@@ -12,7 +12,7 @@
   "scripts": {
     "smoke": "node --test scraper/test/",
     "smoke:cli": "node --test test/cli.test.mjs",
-    "test": "npm run smoke && node --test test/cli.test.mjs",
+    "test": "npm run smoke && node --test test/*.test.mjs",
     "generate": "node bin/uiux.mjs",
     "scraper": "node scraper/src/serve.js"
   }
