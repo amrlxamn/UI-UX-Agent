@@ -15,7 +15,7 @@ export async function chat({ model, messages, timeoutMs = 180000, outputSchema, 
     if (directory) await writeFile(join(directory, 'schema.json'), JSON.stringify(outputSchema));
     return await new Promise((resolve, reject) => {
     const args = ['exec', '--ignore-user-config', '--ephemeral', '--sandbox', 'read-only', '--skip-git-repo-check', '--json', '--model', model, ...(directory ? ['--output-schema', join(directory, 'schema.json')] : []), '-'];
-    const child = spawnImpl('codex', args, { cwd: '/private/tmp', stdio: ['pipe', 'pipe', 'pipe'] });
+    const child = spawnImpl('codex', args, { cwd: tmpdir(), stdio: ['pipe', 'pipe', 'pipe'] });
     let stdout = '';
     let stderr = '';
     let timedOut = false;

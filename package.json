@@ -15,5 +15,26 @@
     "test": "npm run smoke && node --test test/*.test.mjs",
     "generate": "node bin/uiux.mjs",
     "scraper": "node scraper/src/serve.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "scraper/src/awwwards.js",
+    "scraper/src/extract.js",
+    "scraper/src/reference-intelligence.js",
+    "skills/uiux-design/SKILL.md",
+    "README.md",
+    "docs/package-walkthrough.md",
+    "docs/rendered-evaluation.md"
+  ],
+  "exports": {
+    ".": "./src/model-decisions.js",
+    "./decisions": "./src/design-decisions.js",
+    "./model-decisions": "./src/model-decisions.js",
+    "./brief-state": "./src/brief-state.js",
+    "./agency": "./src/agency.js"
+  },
+  "dependencies": {
+    "css-tree": "^2.3.1"
   }
 }

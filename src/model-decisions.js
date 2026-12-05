@@ -43,7 +43,7 @@ export async function decideWithModel({ brief, baseline = null, references = [] 
   const evidence = rules.decisions.map((decision) => ({ id: `principle:${decision.principleId}`, action: decision.action, caveat: decision.caveat }));
   const ids = new Set([...evidence, ...selected].map((item) => item.id));
   const result = await (options.chatImpl || codexChat)({
-    model: options.model || 'gpt-6.1-terra',
+    model: options.model || (options.chatImpl ? undefined : 'gpt-6.1-terra'),
     outputSchema: decisionSchema,
     temperature: options.temperature ?? 0.4,
     ...(options.baseUrl === undefined ? {} : { baseUrl: options.baseUrl }),
