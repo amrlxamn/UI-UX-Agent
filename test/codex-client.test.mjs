@@ -1,3 +1,4 @@
+import { tmpdir } from 'node:os';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
@@ -10,7 +11,7 @@ function fakeSpawn(events, exit = 0) {
     assert.ok(args.includes('--ephemeral'));
     assert.ok(args.includes('read-only'));
     assert.ok(args.includes('--ignore-user-config'));
-    assert.equal(options.cwd, '/private/tmp');
+    assert.equal(options.cwd, tmpdir());
     const child = new EventEmitter();
     child.stdout = new PassThrough();
     child.stderr = new PassThrough();
