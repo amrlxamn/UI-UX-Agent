@@ -1,0 +1,5 @@
+# Decision-only validation
+
+The 2026-12-04T07-19-54.519Z benchmark has six contextual cases: three completed and three failed at decision validation. In the form, motion and brand responses, constraints, unknowns and conflicts were nested inside specifications. The validator requires those three keys as siblings and exactly six specification keys. The JSON parsed successfully; the failure was structural. The original benchmark and its results remain unchanged.
+
+On the host, run `node scripts/codex-decision-validation.mjs`. This makes at most six sequential decision calls, one per frozen brief, with the frozen baseline, references, model and per-call timeout. It records successes, raw responses and failures without retries in a new `.planning/sprint-2/decision-validation/` directory. No generation calls are made. This is a separate post-change reliability check, not a continuation, replacement, or comparable rerun of the original randomized five-arm benchmark. Native schema enforcement constrains structure; local semantic validation still checks evidence, limits and exact ordered constraints. Successful validation does not establish design quality.

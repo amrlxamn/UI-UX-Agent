@@ -50,7 +50,7 @@ export async function scrapeAndFingerprint(url, { fetchImpl } = {}) {
 export async function generate({ brief, baseline, fingerprint, targetStack = 'react-vite' }, ollamaOpts = {}) {
   const userContent = JSON.stringify({ brief, baseline, targetStack });
 
-  const result = await chat({
+  const result = await (ollamaOpts.chatImpl || chat)({
     model: ollamaOpts.model || process.env.OLLAMA_MODEL_CODER || 'minimax-m3:cloud',
     messages: [
       { role: 'system', content: SYSTEM_PROMPT },
@@ -79,6 +79,8 @@ export async function generate({ brief, baseline, fingerprint, targetStack = 're
     raw: result.content,
     fingerprint,
     baseline,
+    model: result.model,
+    usage: result.usage,
   };
 }
 

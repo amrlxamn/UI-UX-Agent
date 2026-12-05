@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "status": "frozen-for-one-brief-live-pilot",
+  "provider": "ChatGPT via authenticated Codex CLI",
+  "cliVersion": "codex-cli 0.165.0",
+  "model": "gpt-6.1-terra",
+  "modelVersion": "requested alias; server-resolved snapshot not exposed by CLI",
+  "temperature": "unsupported by Codex CLI; server default",
+  "reasoningEffort": "CLI default; not explicitly controlled",
+  "targetStack": "react-vite",
+  "references": [],
+  "pilotBrief": "form",
+  "trialsPerArmPerBrief": 1,
+  "seed": "unsupported by Codex CLI",
+  "outputBudget": "unsupported by Codex CLI",
+  "timeoutMs": 180000,
+  "order": ["rules", "baseline", "contextual"],
+  "orderNote": "Prespecified pilot order; not randomized; no selective retries.",
+  "sandbox": "read-only, ephemeral, ignore user config, /private/tmp working directory",
+  "baselineSource": "scraper/fixtures/awwwards-1.html",
+  "baselineNote": "Offline fixture only; not a representation of a public reference."
+}

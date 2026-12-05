@@ -74,3 +74,13 @@ npm test
 ```
 
 This runs the extractor, Reference Intelligence, pipeline, and Ollama-client tests against deterministic fixtures. No Docker, Ollama, or network access is required.
+
+### Opt-in model design decisions
+
+`decideBrief` remains the offline rules path. To request structured model proposals explicitly, call `decideWithModel({ brief, baseline, references }, { model, ...clientOptions })` from `src/model-decisions.js`. The brief has `id`, `brief`, and `constraints`; references must be valid V2 records. This opt-in path uses the authenticated Codex CLI with ChatGPT, in an ephemeral read-only session, and ignores user configuration. Install and authenticate Codex separately; no credentials are passed by this project. The older Ollama pipeline and n8n workflow are legacy and are not the Sprint 2 model path. This API does not change the CLI generator or automatically feed decisions into generated files.
+
+The response includes proposed user flows, information architecture, art direction, typography, layout and interaction, with rationales and evidence IDs, exact constraints, unknowns and conflicts. It rejects malformed responses, altered constraints and unknown evidence IDs. Reference selection uses an exact component-word overlap with the brief, at most five records, and exposes only constrained structural fields; reference prose, URLs and font names are excluded. This is a coarse relevance heuristic, and evidence IDs validate provenance rather than the truth or relevance of a proposed decision. Review decisions, unresolved requirements and conflicts before use. Model failures are returned as errors; there is no automatic fallback.
+
+### Sprint 2 comparison pilot
+
+The frozen one-brief pilot uses `node scripts/codex-pilot.mjs` and records prompts, responses or errors, input hashes and timing under `.planning/sprint-2/results/`. It uses the ChatGPT Codex CLI for all three conditions, while leaving the legacy baseline generation prompt unchanged. The frozen configuration records requested model alias and unsupported controls; CLI authentication and a usable sandbox are required. This pilot is not a visual evaluation or a quality claim. See `.planning/sprint-2/ISSUE-13-PROTOCOL.md` and `.planning/sprint-2/INCREMENT-RESULTS.md`.
